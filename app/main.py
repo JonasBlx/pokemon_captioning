@@ -5,7 +5,9 @@ st.set_page_config(
     page_title="Pokémon Captioning", page_icon="✨", layout="centered"
 )
 
-st.title("🟡 Pokémon Image Captioning")
+st.title(
+    "🟡 Pokémon Image Captioning [Prédicteur non fonctionnel pour l'instant !!]"
+)
 st.markdown(
     "Dépose une image de Pokémon et je prédirai **son type** et une **description**."
 )
