@@ -18,3 +18,6 @@ models/
 
 # temporary files
 tmp/
+
+# training files not working yet
+training/
