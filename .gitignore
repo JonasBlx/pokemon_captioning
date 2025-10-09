@@ -15,3 +15,6 @@ models/
 
 # Cache
 *.pyc
+
+# temporary files
+tmp/
