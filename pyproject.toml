@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pokemon-captioning"
+version = "0.1.0"
+description = "A Python project for generating captions for Pokémon images."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+
+    "dotenv",
+    "matplotlib",
+    "pandas",
+    "torch",
+    "scikit-learn",
+    "tqdm",
+    "numpy",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src"]
+
+# ------------------------------
+# Black — code formatter
+# ------------------------------
+[tool.black]
+line-length = 80
+target-version = ["py310"]
+
+# ------------------------------
+# Flake8 — static analysis & linting
+# (ignores rules handled by Black)
+# ------------------------------
+[tool.flake8]
+max-line-length = 80
+extend-ignore = [
+    "E203",  # whitespace before ':' — conflicts with Black
+    "W503",  # line break before binary operator — Black does the opposite
+    "E501",  # line length handled by Black
+]
+
+# ------------------------------
+# isort — import sorting compatible with Black
+# ------------------------------
+[tool.isort]
+profile = "black"
+line_length = 80
+multi_line_output = 3
+include_trailing_comma = true
+
+# ------------------------------
+# mypy — static type checking
+# ------------------------------
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+
+# ------------------------------
+# docformatter — auto-format docstrings
+# ------------------------------
+[tool.docformatter]
+wrap-summaries = 80
+wrap-descriptions = 80
+pre-summary-newline = true
+make-summary-multi-line = true
