@@ -58,3 +58,20 @@ wrap-summaries = 80
 wrap-descriptions = 80
 pre-summary-newline = true
 make-summary-multi-line = true
+
+[project]
+name = "pokemon-captioning"
+version = "0.1.0"
+description = "A Python project for generating captions for Pokémon images."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+
+    "dotenv",
+    "matplotlib",
+    "pandas",
+    "torch",
+    "scikit-learn",
+    "tqdm",
+    "numpy",
+]
