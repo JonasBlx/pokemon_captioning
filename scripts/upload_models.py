@@ -51,7 +51,7 @@ def upload_model(model_name: str, local_path: str):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: python scripts/upload_model.py [classifier|captioner]")
+        print("Usage: python scripts/upload_models.py [classifier|captioner]")
         sys.exit(1)
 
     model_type = sys.argv[1]
