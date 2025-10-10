@@ -26,7 +26,7 @@ st.set_page_config(
 st.title("🟡 Pokémon Image Captioning")
 st.markdown(
     "Upload a Pokémon image and I'll predict its"
-    "**type** and generate a **caption**."
+    " **type** and generate a **caption**."
 )
 
 # Image preprocessing
