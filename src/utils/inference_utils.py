@@ -225,9 +225,6 @@ def generate_caption(
     Returns:
         str: Generated caption as plain text.
     """
-    img = image_tensor.unsqueeze(0).to(device)
-    feats = encoder(img).squeeze(-1).squeeze(-1)
-    feats = projector(feats)
 
     pred_ids = greedy_generate(
         encoder=encoder,
