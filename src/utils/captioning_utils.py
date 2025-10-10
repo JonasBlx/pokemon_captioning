@@ -131,7 +131,7 @@ def greedy_generate(
     return ids
 
 
-def tokens_to_text(ids: list[int], vocab) -> str:
+def tokens_to_text(ids: list[int], vocab: object) -> str:
     """Convert a list of token IDs into a human-readable caption.
 
     Args:
