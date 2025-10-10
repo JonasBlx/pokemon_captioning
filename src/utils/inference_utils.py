@@ -147,9 +147,11 @@ def load_models(
                 self.itos = itos
 
             def decode(self, ids: list[int]) -> list[str]:
-                """Convert token IDs into a list of tokens."""
-                return [self.itos[i] for i in ids if i < len(self.itos)]
+                """Convert token IDs into a list of tokens. Raises IndexError for invalid IDs."""
+                return [self.itos[i] if 0 <= i < len(self.itos) else self._raise_invalid_id(i) for i in ids]
 
+            def _raise_invalid_id(self, i: int):
+                raise IndexError(f"Token ID {i} is out of bounds for vocabulary of size {len(self.itos)}")
         vocab = DummyVocab(itos_list)
         print(f"✅ Vocab reconstructed ({len(vocab.itos)} tokens).")
     else:
